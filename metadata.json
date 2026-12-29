@@ -1,0 +1,6 @@
+{
+  "name": "K-Klock Cafe",
+  "description": "Independent cafe & bistro in Uttara, Dhaka serving freshly prepared comfort food, pasta, rice bowls, seafood, and coffee with direct online ordering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

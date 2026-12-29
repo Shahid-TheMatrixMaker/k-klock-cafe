@@ -1,0 +1,482 @@
+{
+  "entities": {
+    "StaffUser": {
+      "title": "StaffUser",
+      "description": "Approved owner or staff member permitted to access the K-Klock admin dashboard.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "role": {
+          "type": "string",
+          "enum": ["owner", "staff"]
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A menu dish or beverage offered by K-Klock Cafe.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "nameBn": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Soups",
+            "Appetizers & Snacks",
+            "Salads",
+            "Breakfast",
+            "Pasta",
+            "Rice Bowls",
+            "Chicken & Mains",
+            "Seafood",
+            "Desserts",
+            "Coffee",
+            "Mocktails",
+            "Coffee & Beverages"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "descriptionBn": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "price": {
+          "type": "number"
+        },
+        "priceLabel": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "orderable": {
+          "type": "boolean"
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "soldOut": {
+          "type": "boolean"
+        },
+        "popular": {
+          "type": "boolean"
+        },
+        "mealPeriod": {
+          "type": "string",
+          "enum": ["all_day", "breakfast", "lunch_afternoon", "dinner"]
+        },
+        "options": {
+          "type": "array",
+          "description": "Bounded list (max 8) of selectable options or add-ons."
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["name", "category", "price", "soldOut", "popular", "mealPeriod", "createdAt", "updatedAt"]
+    },
+    "CafeConfig": {
+      "title": "CafeConfig",
+      "description": "Public cafe operating hours, address, delivery zones, and payment receiver settings.",
+      "type": "object",
+      "properties": {
+        "cafeName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "addressConfirmed": {
+          "type": "boolean"
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "facebookUrl": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "hoursConfirmed": {
+          "type": "boolean"
+        },
+        "openingTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "closingTime": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "hoursNote": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "holidayClosed": {
+          "type": "boolean"
+        },
+        "holidayMessage": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "onlineOrderingEnabled": {
+          "type": "boolean"
+        },
+        "deliveryAreas": {
+          "type": "array",
+          "description": "Bounded list (max 25) of Dhaka delivery zones and fees."
+        },
+        "bkash": {
+          "type": "object"
+        },
+        "nagad": {
+          "type": "object"
+        },
+        "bank": {
+          "type": "object"
+        },
+        "codEnabled": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["cafeName", "address", "phone", "hoursConfirmed", "holidayClosed", "onlineOrderingEnabled", "codEnabled", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record containing PII and payment verification details (staff-only read).",
+      "type": "object",
+      "properties": {
+        "orderCode": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "trackingToken": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{32}$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "customerPhone": {
+          "type": "string",
+          "pattern": "^(\\+?88)?01[3-9][0-9]{8}$"
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["dine_in", "pickup", "delivery"]
+        },
+        "tableNumber": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "pickupTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "deliveryAreaId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "deliveryAreaName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (1..40) of line items calculated by the server."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "vatAmount": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["bkash", "nagad", "bank", "pay_at_counter_cod"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "payment_checking", "verified", "rejected", "cash_received"]
+        },
+        "senderNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "transactionId": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["placed", "payment_checking", "confirmed", "preparing", "ready", "completed", "cancelled"]
+        },
+        "serverComputed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderCode",
+        "trackingToken",
+        "customerName",
+        "customerPhone",
+        "orderType",
+        "items",
+        "subtotal",
+        "vatAmount",
+        "deliveryFee",
+        "total",
+        "paymentMethod",
+        "paymentStatus",
+        "orderStatus",
+        "serverComputed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Zero-PII private order status mirror keyed by unguessable 32-hex tracking token.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderCode": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "orderType": {
+          "type": "string",
+          "enum": ["dine_in", "pickup", "delivery"]
+        },
+        "tableNumber": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "pickupTime": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "deliveryAreaName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list (1..40) of line item names, quantities, and totals."
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "vatAmount": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["bkash", "nagad", "bank", "pay_at_counter_cod"]
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["unpaid", "payment_checking", "verified", "rejected", "cash_received"]
+        },
+        "orderStatus": {
+          "type": "string",
+          "enum": ["placed", "payment_checking", "confirmed", "preparing", "ready", "completed", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "orderCode",
+        "orderType",
+        "items",
+        "subtotal",
+        "vatAmount",
+        "deliveryFee",
+        "total",
+        "paymentMethod",
+        "paymentStatus",
+        "orderStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UsedTransactionId": {
+      "title": "UsedTransactionId",
+      "description": "Atomic uniqueness lock preventing duplicate manual payment Transaction IDs.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["bkash", "nagad", "bank"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderId", "paymentMethod", "createdAt"]
+    },
+    "Reservation": {
+      "title": "Reservation",
+      "description": "Customer table reservation request (staff-only read/update).",
+      "type": "object",
+      "properties": {
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "customerPhone": {
+          "type": "string",
+          "pattern": "^(\\+?88)?01[3-9][0-9]{8}$"
+        },
+        "partySize": {
+          "type": "number"
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "time": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "declined", "cancelled"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["customerName", "customerPhone", "partySize", "date", "time", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/staffUsers/{emailKey}": {
+      "schema": { "$ref": "#/entities/StaffUser" },
+      "description": "Approved staff and owner accounts keyed by normalized lowercase email."
+    },
+    "/menuItems/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Publicly readable cafe menu items managed by staff."
+    },
+    "/cafeConfig/{configId}": {
+      "schema": { "$ref": "#/entities/CafeConfig" },
+      "description": "Public cafe hours, contact info, delivery zones, and receiving payment numbers."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Full customer orders including PII and manual payment verification fields. Staff-only read."
+    },
+    "/orderTracking/{trackingToken}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Zero-PII order status mirror accessible only by direct get with the 32-hex tracking token."
+    },
+    "/usedTransactionIds/{txKey}": {
+      "schema": { "$ref": "#/entities/UsedTransactionId" },
+      "description": "Uniqueness lock documents to reject duplicate bKash, Nagad, and Bank transaction IDs."
+    },
+    "/reservations/{reservationId}": {
+      "schema": { "$ref": "#/entities/Reservation" },
+      "description": "Table reservation requests. Staff-only read and status updates."
+    }
+  }
+}
